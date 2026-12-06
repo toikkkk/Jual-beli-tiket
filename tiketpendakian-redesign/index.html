@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TiketPendakian — Solusi Pendakian Aman &amp; Terpercaya</title>
+  <meta name="description" content="Redesign TiketPendakian: informasi destinasi, tiket, porter, dan perlengkapan pendakian gunung di Indonesia.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Font: Plus Jakarta Sans (judul) + Inter (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>try{if(sessionStorage.getItem("lewatTransisi")==="1")document.documentElement.classList.add("via-transisi")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Navbar: diisi oleh js/components.js. data-active menandai menu yang aktif -->
+  <header class="site-header" id="site-header" data-active="beranda"></header>
+
+  <main id="main" class="stack-page">
+
+    <!-- 1. HERO + TRUST STRIP (dibungkus .intro agar bisa di-pin sebagai satu blok) -->
+    <div class="intro">
+      <div class="intro__inner" data-stack-inner>
+        <section class="hero container" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <h1 class="display" id="hero-title" data-hero>Solusi Pendakian<br>Aman &amp; Terpercaya</h1>
+            <p class="lead" data-hero>Kami menyederhanakan pemesanan tiket gunung, porter, dan perlengkapan dengan sistem resmi yang terintegrasi.</p>
+            <div class="hero__cta" data-hero>
+              <a class="btn btn-primary btn-lg" href="destinations.html">Pesan Tiket</a>
+              <a class="btn-link" href="destinations.html">Lihat Destinasi <i data-lucide="chevron-right"></i></a>
+            </div>
+          </div>
+          <img class="hero__art" src="assets/images/figma/ilustrasi-hero-cabin.jpg" width="1200" height="896"
+               alt="Ilustrasi kabin kayu di tengah hutan pinus dengan dua pendaki di jalur setapak">
+        </section>
+
+        <section class="trust container" aria-label="Keunggulan TiketPendakian">
+          <div class="trust__item"><span class="ico-circle"><i data-lucide="globe"></i></span><div><strong>Lebih dari <span data-count="500000">500.000</span>+</strong><span class="caption">pendaki terdaftar</span></div></div>
+          <div class="trust__item"><span class="ico-circle"><i data-lucide="shield-check"></i></span><div><strong>Tiket resmi</strong><span class="caption">77 jalur pendakian</span></div></div>
+          <div class="trust__item"><span class="ico-circle"><i data-lucide="clock"></i></span><div><strong>Pantauan cuaca</strong><span class="caption">&amp; fitur SOS aktif</span></div></div>
+          <div class="trust__item"><span class="ico-circle"><i data-lucide="leaf"></i></span><div><strong>Komitmen</strong><span class="caption">ramah lingkungan</span></div></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2. DESTINASI POPULER (di-pin; kartu muncul satu per satu saat scroll) -->
+    <section class="populer" id="populer" aria-labelledby="populer-title">
+      <div class="container populer__grid">
+        <div class="populer__intro">
+          <span class="eyebrow"><i data-lucide="mountain"></i> Destinasi populer</span>
+          <h2 class="h1-size" id="populer-title">Jelajahi <span class="accent">Puncak</span> Terbaik, Lebih Aman &amp; Mudah.</h2>
+          <p class="lead">Cek kuota jalur resmi, tarif porter, dan pesan tiket pendakian Indonesia dalam satu platform.</p>
+          <div class="populer__btns">
+            <a class="btn btn-primary" href="destinations.html">Jelajahi Gunung <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn-secondary" href="destinations.html#harga">Lihat Harga</a>
+          </div>
+        </div>
+
+        <!-- Data kartu sama dengan js/data/mountains.js (mdpl, jumlah pos, harga mulai dari) -->
+        <div class="populer__cards">
+          <a class="peak-card" href="detail.html?gunung=arjuno-welirang">
+            <img src="assets/images/figma/foto-danau-sunrise.jpg" width="960" height="768" alt="Danau di lembah saat matahari terbit">
+            <div class="peak-card__panel">
+              <span class="ico-circle" style="background:#fff"><i data-lucide="mountain"></i></span>
+              <h3>Gunung Arjuno<br>3.339 mdpl</h3>
+              <p class="caption">4 Pos Perizinan · Mulai Rp 25.000/tiket</p>
+            </div>
+          </a>
+          <a class="peak-card" href="detail.html?gunung=sumbing">
+            <img src="assets/images/figma/foto-gunung-awan-senja.jpg" width="708" height="944" alt="Puncak gunung menjulang di atas lautan awan saat senja">
+            <div class="peak-card__panel">
+              <span class="ico-circle" style="background:#fff"><i data-lucide="compass"></i></span>
+              <h3>Gunung Sumbing<br>3.371 mdpl</h3>
+              <p class="caption">15 Pos Perizinan · Mulai Rp 30.000/tiket</p>
+            </div>
+          </a>
+          <a class="peak-card" href="detail.html?gunung=buthak">
+            <img src="assets/images/figma/foto-padang-tenda.jpg" width="708" height="944" alt="Padang rumput di punggung gunung dengan tenda kuning">
+            <div class="peak-card__panel">
+              <span class="ico-circle" style="background:#fff"><i data-lucide="tent"></i></span>
+              <h3>Gunung Buthak<br>2.868 mdpl</h3>
+              <p class="caption">1 Pos Perizinan · Mulai Rp 25.000/tiket</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FITUR + TESTIMONI -->
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="container feature__grid">
+        <div class="feature__left" data-reveal>
+          <div class="feature__text">
+            <h2 id="feature-title">Pendakian Aman dan Terencana</h2>
+            <p class="small">Kami optimalkan persiapan jalur, porter, dan perlengkapan untuk keamanan maksimal.</p>
+            <a class="btn btn-primary" href="destinations.html">Mulai Sekarang</a>
+          </div>
+          <img class="feature__art" src="assets/images/figma/ilustrasi-pendaki-perlengkapan.jpg" width="1024" height="1024"
+               alt="Ilustrasi pendaki dengan carrier, tenda, dan perlengkapan">
+        </div>
+        <figure class="testimonial" data-reveal style="margin:0">
+          <span class="testimonial__mark" aria-hidden="true">“</span>
+          <blockquote>Berkat sistem booking online dan pemantauan jalur real-time dari tiketpendakian, pendakian tim kami berjalan aman dan tertib.</blockquote>
+          <span class="testimonial__stars" role="img" aria-label="Lima dari lima bintang">★ ★ ★ ★ ★</span>
+          <figcaption class="testimonial__who"><strong>Raka Pratama</strong><span class="caption">Koordinator Komunitas Pendaki Jatim</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. MENGAPA MEMILIH KAMI (ditahan, lalu ditutup banner layanan) -->
+    <section class="why" aria-labelledby="why-title">
+      <div class="container why__grid" data-stack-inner data-reveal-group>
+        <div class="why__intro">
+          <h2 id="why-title">Mengapa memilih kami?</h2>
+          <p class="small">Pendampingan lengkap dengan manfaat nyata untuk setiap pendakian.</p>
+          <a class="btn btn-secondary" href="about.html">Pelajari</a>
+        </div>
+        <div class="why__item"><span class="ico-box"><i data-lucide="headphones"></i></span><h3>Tim &amp; Guide Terverifikasi</h3><p class="caption">Pemandu &amp; porter resmi siap mendampingi di setiap pos.</p></div>
+        <div class="why__item"><span class="ico-box"><i data-lucide="map-pin"></i></span><h3>Pelacakan Jalur Real-Time</h3><p class="caption">Transparansi status jalur, cuaca, dan posisi pendaki.</p></div>
+        <div class="why__item"><span class="ico-box"><i data-lucide="credit-card"></i></span><h3>Harga Tiket Transparan</h3><p class="caption">Tarif resmi sesuai pengelola jalur tanpa biaya tersembunyi.</p></div>
+        <div class="why__item"><span class="ico-box"><i data-lucide="shield-check"></i></span><h3>Asuransi &amp; Fitur SOS Darurat</h3><p class="caption">Perlindungan perjalanan dan tombol darurat 24/7.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. BANNER LAYANAN -->
+    <section class="express" aria-labelledby="express-title">
+      <div class="container" data-stack-inner>
+        <div class="express__banner">
+          <div class="express__text">
+            <h2 id="express-title">Layanan Shuttle, Porter dan Open Trip Cepat</h2>
+            <p class="small">Butuh transportasi ke basecamp atau paket open trip? Kami siap melayani 24/7.</p>
+            <a class="btn btn-primary" href="services.html">Lihat Layanan</a>
+          </div>
+          <img class="express__art" src="assets/images/figma/ilustrasi-shuttle-van.jpg" width="1024" height="1024"
+               alt="Ilustrasi van menuju basecamp pendakian">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="container" data-stack-inner>
+        <h2 id="faq-title">Pertanyaan Umum</h2>
+        <div class="faq__list">
+          <div class="faq-item">
+            <button class="faq-item__q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Bagaimana cara memesan tiket pendakian secara online? <i data-lucide="chevron-down"></i></button>
+            <div class="faq-item__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Pilih gunung di halaman Destinasi, lalu lanjutkan pemesanan lewat aplikasi tiketpendakian. Catatan: website ini adalah redesain untuk tugas kuliah, sehingga pemesanan di sini hanya simulasi dan tidak diproses.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Apakah harga tiket sudah termasuk asuransi pendaki? <i data-lucide="chevron-down"></i></button>
+            <div class="faq-item__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Asuransi Pendaki adalah layanan tersendiri di aplikasi tiketpendakian (perlindungan ekstra untuk perjalananmu). Cek cakupan dan harganya langsung di aplikasi.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Bagaimana cara menyewa porter dan guide resmi di basecamp? <i data-lucide="chevron-down"></i></button>
+            <div class="faq-item__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Pemesanan Guide dan Porter dapat dilakukan di aplikasi TiketPendakian. Kisaran tarif per gunung ada di halaman <a class="accent" href="services.html#porter-guide"><u>Layanan</u></a>.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Apa yang harus dilakukan jika terjadi kondisi darurat (SOS)? <i data-lucide="chevron-down"></i></button>
+            <div class="faq-item__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Gunakan fitur SOS di aplikasi tiketpendakian untuk menghubungi tim dengan segera.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Apakah tersedia penyewaan alat pendakian di setiap jalur? <i data-lucide="chevron-down"></i></button>
+            <div class="faq-item__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Penyewaan perlengkapan pendakian tersedia lewat layanan Sewa Alat di aplikasi. Cek ketersediaan untuk jalur yang kamu tuju langsung di aplikasi.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: diisi oleh js/components.js -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- Library lewat CDN: GSAP + ScrollTrigger (animasi), Lucide (ikon) -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Script proyek: urutan penting (main.js memanggil fungsi dari dua file lain) -->
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

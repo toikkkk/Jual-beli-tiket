@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinasi Gunung — TiketPendakian</title>
+  <meta name="description" content="Cari dan filter destinasi pendakian: lokasi, ketinggian, tingkat risiko, dan harga tiket.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{if(sessionStorage.getItem("lewatTransisi")==="1")document.documentElement.classList.add("via-transisi")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header" id="site-header" data-active="destinasi"></header>
+
+  <main id="main" class="stack-page">
+
+    <!-- 1. HERO (ditahan, lalu ditutup oleh section pencarian) -->
+    <section class="page-hero" data-pin-under aria-labelledby="hero-title">
+      <div class="container page-hero__grid" data-stack-inner>
+        <div class="page-hero__text">
+          <span class="eyebrow" data-hero>Destinasi Gunung Indonesia</span>
+          <h1 id="hero-title" data-hero>Pilih Gunungmu, Mulai Petualangannya</h1>
+          <p data-hero><span data-count="85">85</span> Gunung · <span data-count="4">4</span> Provinsi · <span data-count="69">69</span> Gunung Buka · <span data-count="29">29</span> Tiket Tersedia · <span data-count="179">179</span> Pos Perizinan</p>
+          <a class="btn btn-accent btn-lg" href="#daftar" data-hero>Jelajahi Gunung <i data-lucide="arrow-right"></i></a>
+        </div>
+        <img class="page-hero__art" src="assets/images/figma/ilustrasi-peta-jalur.jpg" width="1200" height="896" alt="Ilustrasi peta jalur pendakian di pegunungan">
+      </div>
+    </section>
+
+    <!-- 2. PENCARIAN + FILTER + GRID DESTINASI -->
+    <section class="section finder" id="daftar" aria-label="Cari destinasi">
+      <div class="container">
+        <div class="search-card" data-reveal>
+          <nav class="search-tabs" aria-label="Jenis layanan">
+            <a href="destinations.html" aria-current="true"><i data-lucide="ticket"></i> Tiket Gunung</a>
+            <a href="services.html#porter-guide"><i data-lucide="compass"></i> Porter &amp; Guide</a>
+            <a href="services.html#layanan-lain"><i data-lucide="tent"></i> Sewa Alat</a>
+            <a href="services.html#open-trip"><i data-lucide="users"></i> Open Trip</a>
+          </nav>
+          <form class="search-form" id="search-form" novalidate>
+            <div class="field"><label for="f-provinsi">Provinsi</label>
+              <select class="select" id="f-provinsi"><option value="">Semua Provinsi</option></select></div>
+            <div class="field"><label for="f-nama">Gunung Tujuan</label>
+              <input class="input" id="f-nama" type="search" list="daftar-gunung" placeholder="Cari nama gunung atau lokasi…" autocomplete="off">
+              <datalist id="daftar-gunung"></datalist></div>
+            <div class="field"><label for="f-tanggal">Tanggal Naik</label>
+              <input class="input" id="f-tanggal" type="date" aria-describedby="err-tanggal">
+              <span class="field-error" id="err-tanggal" hidden>Tanggal naik tidak boleh sebelum hari ini.</span></div>
+            <div class="field"><label for="f-pendaki">Jumlah Pendaki</label>
+              <select class="select" id="f-pendaki"></select></div>
+            <button class="btn btn-primary btn-lg" type="submit">Cari Sekarang</button>
+          </form>
+        </div>
+
+        <div class="section-head" style="margin-top:48px">
+          <h2>Destinasi Gunung</h2>
+          <div class="toolbar" role="group" aria-label="Filter destinasi">
+            <div class="field"><label for="f-risiko">Tingkat risiko</label>
+              <select class="select" id="f-risiko"><option value="">Semua Level Risiko</option></select></div>
+            <div class="field"><label for="f-tinggi">Ketinggian</label>
+              <select class="select" id="f-tinggi">
+                <option value="">Semua Ketinggian</option>
+                <option value="rendah">Di bawah 2.000 mdpl</option>
+                <option value="sedang">2.000 – 2.999 mdpl</option>
+                <option value="tinggi">3.000 mdpl ke atas</option>
+              </select></div>
+            <div class="field"><label for="f-urut">Urutkan</label>
+              <select class="select" id="f-urut">
+                <option value="rekomendasi">Rekomendasi</option>
+                <option value="tertinggi">Ketinggian tertinggi</option>
+                <option value="terendah">Ketinggian terendah</option>
+                <option value="termurah">Harga termurah</option>
+              </select></div>
+            <button class="btn btn-secondary" type="button" id="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <p class="small result-count" id="hitung" aria-live="polite"></p>
+        <div class="dest-grid" id="grid"></div>
+        <div class="empty-state" id="kosong" hidden>
+          <h3>Gunung tidak ditemukan</h3>
+          <p class="small">Coba kata kunci lain atau longgarkan filter.</p>
+          <button class="btn btn-primary" type="button" id="btn-reset-2">Reset Filter</button>
+        </div>
+        <div class="load-more">
+          <button class="btn btn-secondary" type="button" id="btn-lebih" hidden>Tampilkan lebih banyak</button>
+          <p class="caption">Menampilkan contoh destinasi yang tampil di situs asli. Daftar lengkap 85 gunung ada di
+            <a class="accent" href="https://tiketpendakian.my.id/destination" target="_blank" rel="noopener"><u>tiketpendakian.my.id/destination</u></a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAKET & LAYANAN PILIHAN -->
+    <section class="section band-cream" id="harga" aria-labelledby="promo-title">
+      <div class="container promo" data-reveal>
+        <div class="promo__lead">
+          <div>
+            <h2 id="promo-title">Paket &amp; Layanan Pilihan</h2>
+            <p style="margin-top:12px">Open trip dan porter &amp; guide resmi untuk melengkapi tiket gunungmu.</p>
+          </div>
+          <a class="btn btn-light btn-lg" href="services.html">Lihat Layanan <i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="promo__cards">
+          <a class="pkg-card" href="services.html#open-trip">
+            <div class="pkg-card__img"><img src="assets/images/trips/ranu-kumbolo.webp" width="640" height="400" alt="Danau Ranu Kumbolo" loading="lazy"><span class="tag">Open Trip</span></div>
+            <h3>Open Trip Ranu Kumbolo</h3>
+            <p class="caption">Open &amp; private trip</p>
+            <div class="foot"><span class="price">Rp 450.000</span><span class="small accent">Lihat detail →</span></div>
+          </a>
+          <a class="pkg-card" href="services.html#open-trip">
+            <div class="pkg-card__img"><img src="assets/images/trips/rinjani.webp" width="640" height="400" alt="Gunung Rinjani" loading="lazy"><span class="tag">Open Trip</span></div>
+            <h3>Gunung Rinjani Trip</h3>
+            <p class="caption">Open &amp; private trip</p>
+            <div class="foot"><span class="price">Rp 500.000</span><span class="small accent">Lihat detail →</span></div>
+          </a>
+          <a class="pkg-card" href="services.html#porter-guide">
+            <div class="pkg-card__img"><img src="assets/images/figma/foto-gunung-awan-senja.jpg" width="708" height="944" alt="Gunung Sumbing di atas awan" loading="lazy"><span class="tag">Porter &amp; Guide</span></div>
+            <h3>Porter &amp; Guide Sumbing</h3>
+            <p class="caption">15 Pos Perizinan</p>
+            <div class="foot"><span class="price">Rp 650.000</span><span class="small accent">Lihat detail →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KEPERCAYAAN + NEWSLETTER (simulasi) -->
+    <section class="section" aria-label="Keunggulan dan info kuota">
+      <div class="container" style="display:grid;gap:32px">
+        <div class="pill-strip" data-reveal-group>
+          <div class="pill"><i data-lucide="tag"></i><div><strong>Harga Resmi</strong><span class="caption">Sesuai pengelola jalur</span></div></div>
+          <div class="pill"><i data-lucide="headphones"></i><div><strong>Bantuan 24/7</strong><span class="caption">Siap membantu pendaki</span></div></div>
+          <div class="pill"><i data-lucide="lock"></i><div><strong>Booking Aman</strong><span class="caption">Tiket resmi terverifikasi</span></div></div>
+          <div class="pill"><i data-lucide="shield-check"></i><div><strong>Asuransi &amp; SOS</strong><span class="caption">Perlindungan perjalanan</span></div></div>
+          <div class="pill"><i data-lucide="mountain"></i><div><strong>77 Basecamp</strong><span class="caption">Terintegrasi nasional</span></div></div>
+        </div>
+        <div class="newsletter" data-reveal>
+          <div>
+            <h2>Info Kuota &amp; Jalur Terbaru</h2>
+            <p>Dapatkan notifikasi pembukaan kuota gunung langsung ke emailmu.</p>
+          </div>
+          <form id="newsletter-form" novalidate>
+            <label class="sr-only" for="nl-email">Alamat email</label>
+            <div class="newsletter__row">
+              <input class="input" id="nl-email" type="email" placeholder="Masukkan email kamu…" autocomplete="email" aria-describedby="nl-msg">
+              <button class="btn btn-accent" type="submit">Kirim</button>
+            </div>
+            <span class="field-error" id="nl-msg" role="status" hidden></span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/data/mountains.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

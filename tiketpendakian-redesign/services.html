@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layanan Pendakian — TiketPendakian</title>
+  <meta name="description" content="Porter, guide, sewa alat, open trip, camping ground, dan layanan pendakian lainnya.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{if(sessionStorage.getItem("lewatTransisi")==="1")document.documentElement.classList.add("via-transisi")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header" id="site-header" data-active="layanan"></header>
+
+  <main id="main" class="stack-page">
+
+    <!-- 1. HERO (ditahan, lalu ditutup section Porter & Guide) -->
+    <section class="page-hero" data-pin-under aria-labelledby="hero-title">
+      <div class="container page-hero__grid" data-stack-inner>
+        <div class="page-hero__text">
+          <span class="eyebrow" data-hero>Ekosistem Layanan Pendakian</span>
+          <h1 id="hero-title" data-hero>Porter, Guide, Sewa Alat &amp; Open Trip</h1>
+          <p data-hero>Semua kebutuhan pendakianmu dengan tarif transparan dan mitra resmi terverifikasi di 77 basecamp Indonesia.</p>
+          <a class="btn btn-accent btn-lg" href="#porter-guide" data-hero>Booking Layanan Sekarang <i data-lucide="arrow-right"></i></a>
+        </div>
+        <img class="page-hero__art" src="assets/images/figma/ilustrasi-shuttle-van.jpg" width="1024" height="1024" alt="Ilustrasi van menuju basecamp pendakian">
+      </div>
+    </section>
+
+    <!-- 2. PORTER & GUIDE (ditahan, lalu ditutup Open Trip) -->
+    <section class="section" id="porter-guide" data-pin-under aria-labelledby="porter-title">
+      <div class="container" data-stack-inner>
+        <div class="section-head"><h2 id="porter-title">Pesan Porter &amp; Guide</h2>
+          <p class="caption">Tarif per hari, sesuai informasi di situs asli.</p></div>
+        <div class="svc-grid" data-reveal-group>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/figma/foto-danau-sunrise.jpg" width="708" height="944" alt="Danau dan tenda pendaki saat matahari terbit" loading="lazy"></div>
+            <h3>Gunung Arjuno – Welirang</h3>
+            <p class="small">Porter: Rp 500rb - 750rb/hari<br>Guide: Rp 500rb - 750rb/hari</p>
+            <a class="btn btn-primary" href="detail.html?gunung=arjuno-welirang#pesan">Booking Porter &amp; Guide</a>
+          </article>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/figma/foto-padang-tenda.jpg" width="708" height="944" alt="Padang rumput dengan tenda kuning" loading="lazy"></div>
+            <h3>Gunung Buthak</h3>
+            <p class="small">Porter: Rp 400rb - 500rb/hari<br>Guide: Rp 450rb - 500rb/hari</p>
+            <a class="btn btn-primary" href="detail.html?gunung=buthak#pesan">Booking Porter &amp; Guide</a>
+          </article>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/figma/foto-gunung-awan-senja.jpg" width="708" height="944" alt="Puncak gunung di atas lautan awan saat senja" loading="lazy"></div>
+            <h3>Gunung Sumbing</h3>
+            <p class="small">Porter: Rp 650rb - 1,7jt/hari<br>Guide: Rp 650rb - 1,7jt/hari</p>
+            <a class="btn btn-primary" href="detail.html?gunung=sumbing#pesan">Booking Porter &amp; Guide</a>
+          </article>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/figma/foto-gunung-lautan-awan.jpg" width="708" height="944" alt="Gunung menjulang di atas lautan awan" loading="lazy"></div>
+            <h3>Gunung Sindoro</h3>
+            <p class="small">Porter: Rp 650rb - 1,7jt/hari<br>Guide: Rp 650rb - 1,7jt/hari</p>
+            <a class="btn btn-primary" href="detail.html?gunung=sindoro#pesan">Booking Porter &amp; Guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPEN TRIP -->
+    <section class="section band-mint" id="open-trip" aria-labelledby="trip-title">
+      <div class="container">
+        <div class="section-head"><h2 id="trip-title">Open Trip &amp; Private Trip Populer</h2>
+          <p class="caption">Ikut open trip atau atur private trip dengan pemandu berpengalaman.</p></div>
+        <div class="svc-grid svc-grid--3" data-reveal-group>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/trips/ranu-kumbolo.webp" width="640" height="400" alt="Danau Ranu Kumbolo saat pagi" loading="lazy"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-inline:4px"><h3>Ranu Kumbolo (Semeru)</h3><span class="tag tag--off">Tutup</span></div>
+            <p class="small">Open Trip: Rp 450.000 - Rp 950.000<br>Private Trip: Rp 1.500.000 - Rp 3.500.000</p>
+            <span class="btn btn-accent" aria-disabled="true">Sedang Tutup</span>
+          </article>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/trips/rinjani.webp" width="640" height="400" alt="Gunung Rinjani di bawah langit biru" loading="lazy"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-inline:4px"><h3>Gunung Rinjani</h3><span class="tag tag--ok">Buka</span></div>
+            <p class="small">Open Trip: Rp 500.000 - Rp 950.000<br>Private Trip: Rp 1.500.000 - Rp 3.500.000</p>
+            <a class="btn btn-accent" href="https://app.tiketpendakian.com" target="_blank" rel="noopener">Pesan Paket Trip</a>
+          </article>
+          <article class="svc-card">
+            <div class="svc-card__img"><img src="assets/images/trips/raung.webp" width="640" height="400" alt="Gunung Raung di atas awan" loading="lazy"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-inline:4px"><h3>Gunung Raung</h3><span class="tag tag--ok">Buka</span></div>
+            <p class="small">Open Trip: Rp 350.000 - Rp 950.000<br>Private Trip: Rp 1.500.000 - Rp 3.500.000</p>
+            <a class="btn btn-accent" href="https://app.tiketpendakian.com" target="_blank" rel="noopener">Pesan Paket Trip</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAYANAN LAINNYA -->
+    <section class="section" id="layanan-lain" aria-labelledby="lain-title">
+      <div class="container">
+        <div class="section-head"><h2 id="lain-title">Layanan Pendukung Lainnya</h2></div>
+        <div class="svc-grid svc-grid--3" data-reveal-group>
+          <article class="support-card" id="sewa-alat"><h3><i data-lucide="backpack"></i> Sewa Alat Pendakian</h3><p class="small">Sewa perlengkapan pendakian lengkap.</p></article>
+          <article class="support-card"><h3><i data-lucide="bus"></i> Travel &amp; Ojek</h3><p class="small">Transportasi nyaman menuju lokasi pendakian.</p></article>
+          <article class="support-card"><h3><i data-lucide="map"></i> TMap, Cuaca &amp; SOS</h3><p class="small">Peta pendakian interaktif, perkiraan cuaca, dan tombol SOS saat darurat.</p></article>
+          <article class="support-card" id="camping-ground"><h3><i data-lucide="tent"></i> Camping Ground</h3><p class="small">Temukan area camping yang aman dan nyaman.</p></article>
+          <article class="support-card"><h3><i data-lucide="shield-check"></i> Asuransi Pendaki</h3><p class="small">Perlindungan ekstra untuk perjalananmu.</p></article>
+          <article class="support-card"><h3><i data-lucide="utensils"></i> Eat &amp; Stay</h3><p class="small">Kuliner dan penginapan terdekat dari lokasi pendakian.</p></article>
+        </div>
+        <p class="caption" style="margin-top:20px">Pemesanan layanan dilakukan lewat aplikasi TiketPendakian.
+          <a class="accent" href="https://app.tiketpendakian.com" target="_blank" rel="noopener"><u>Buka aplikasi</u></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

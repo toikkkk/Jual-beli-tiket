@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentang Kami — TiketPendakian</title>
+  <meta name="description" content="Profil TiketPendakian, visi ekosistem, komitmen konservasi, mitra, dan kontak.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{if(sessionStorage.getItem("lewatTransisi")==="1")document.documentElement.classList.add("via-transisi")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header" id="site-header" data-active="tentang"></header>
+
+  <main id="main" class="stack-page">
+
+    <!-- 1. PROFIL (ditahan, lalu ditutup kartu visi) -->
+    <section data-pin-under aria-labelledby="hero-title">
+      <div class="container about-hero" data-stack-inner>
+        <div class="about-hero__text">
+          <h1 id="hero-title" data-hero>Membangun Ekosistem Digital Pendakian Indonesia</h1>
+          <p class="lead" data-hero>Dikembangkan oleh PT Manggala Teknologi Nusantara (PT MTN), menghubungkan pendaki, pengelola jalur, masyarakat lokal, dan mitra wisata.</p>
+          <a class="btn btn-primary btn-lg" href="#kontak" data-hero>Konsultasi via WhatsApp</a>
+        </div>
+        <img src="assets/images/figma/ilustrasi-hero-cabin.jpg" width="1200" height="896" alt="Ilustrasi kabin kayu di tengah hutan pinus dengan dua pendaki">
+      </div>
+    </section>
+
+    <!-- 2. VISI, KONSERVASI, MITRA -->
+    <section class="band-mint" aria-label="Visi, konservasi, dan mitra">
+      <div class="container info-grid" data-reveal-group>
+        <article class="info-card">
+          <h2>Visi Ekosistem</h2>
+          <p class="small">Membangun ekosistem pendakian yang mengintegrasikan teknologi, keselamatan, pariwisata, pemberdayaan masyarakat lokal, dan konservasi lingkungan.</p>
+        </article>
+        <article class="info-card">
+          <h2>Eco &amp; Conservation</h2>
+          <ul>
+            <li>Rehabilitasi hutan dan lahan pascakebakaran</li>
+            <li>Program adopsi dan penanaman pohon</li>
+            <li>Monitoring lingkungan dan sampah pendakian</li>
+            <li>Edukasi pendaki tentang responsible hiking</li>
+          </ul>
+        </article>
+        <article class="info-card" id="mitra">
+          <h2>Mitra Resmi</h2>
+          <p class="small">Perhutani, Dinas Kehutanan Provinsi Jawa Timur, TAHURA R. Soerjo, dan 77 Basecamp Pendakian.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. KONTAK -->
+    <section id="kontak" aria-labelledby="kontak-title">
+      <div class="container contact">
+        <div style="display:grid;gap:16px;justify-items:start" data-reveal>
+          <h2 id="kontak-title">Butuh Konsultasi?</h2>
+          <p class="lead">Diskusikan kebutuhan pendakian, pengelolaan jalur, hingga peluang kolaborasi bersama tim tiketpendakian.</p>
+          <a class="btn btn-primary btn-lg" id="btn-wa" href="#" target="_blank" rel="noopener">Mulai Diskusi via WhatsApp</a>
+        </div>
+        <div class="contact__list" data-reveal-group>
+          <a class="contact__item" id="c-wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><div><strong>WhatsApp</strong><span class="small" id="c-wa-teks"></span></div></a>
+          <a class="contact__item" id="c-ig" href="#" target="_blank" rel="noopener"><i data-lucide="at-sign"></i><div><strong>Instagram</strong><span class="small" id="c-ig-teks"></span></div></a>
+          <a class="contact__item" href="https://maps.google.com/?q=Jl.+Suropati+No.+51+C,+Ngaglik,+Batu,+Kota+Batu,+Jawa+Timur" target="_blank" rel="noopener"><i data-lucide="map-pin"></i><div><strong>Kantor</strong><span class="small">Jl. Suropati No. 51 C, Ngaglik, Batu, Kota Batu, Jawa Timur</span></div></a>
+          <a class="contact__item" href="https://www.youtube.com/@tiketpendakian" target="_blank" rel="noopener"><i data-lucide="video"></i><div><strong>YouTube</strong><span class="small">@tiketpendakian</span></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Isi tautan kontak dari satu sumber (KONTAK di js/components.js) supaya tidak ditulis ulang
+    function initPage() {
+      ["btn-wa", "c-wa"].forEach(id => (document.getElementById(id).href = KONTAK.wa));
+      document.getElementById("c-wa-teks").textContent = KONTAK.waTampil;
+      document.getElementById("c-ig").href = KONTAK.ig;
+      document.getElementById("c-ig-teks").textContent = KONTAK.igTampil;
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

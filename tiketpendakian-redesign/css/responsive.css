@@ -1,0 +1,101 @@
+/* =====================================================================
+   responsive.css — dimuat SETELAH style.css, jadi aturan di sini menimpa.
+   Pola: desktop (>1023px) = gaya dasar di style.css
+         tablet  (≤1023px) = blok pertama   |   mobile (≤767px) = blok kedua
+   ===================================================================== */
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1023px) {
+  /* Navbar: 6 link + tombol tidak muat di 768–1023px, jadi hamburger dipakai mulai tablet */
+  .nav, .site-header__actions .btn-desktop { display: none; }
+  .nav-toggle { display: inline-flex; }
+
+  .hero { grid-template-columns: 1fr; padding-block: 40px 32px; }
+  .hero__art { max-width: 520px; justify-self: center; }
+
+  .trust { grid-template-columns: repeat(2, 1fr); gap: 20px 32px; }
+
+  .populer__grid { grid-template-columns: 1fr; gap: 32px; padding-block: 48px; }
+  .peak-card { height: 300px; }
+
+  .feature__grid { grid-template-columns: 1fr; padding-block: 48px; }
+  .why__grid { grid-template-columns: repeat(2, 1fr); padding-block: 24px 48px; }
+  .why__intro { grid-column: 1 / -1; }
+
+  .express__banner { grid-template-columns: 1fr; padding: 28px; }
+
+  .site-footer__top { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+  .brand .logo-img { height: 46px; }
+
+  .hero__cta .btn { width: auto; }
+  .trust { grid-template-columns: 1fr; }
+
+  .populer__cards { grid-template-columns: 1fr; }
+  .peak-card { height: 260px; }
+  .populer__btns .btn { flex: 1; }
+
+  .feature__left { flex-direction: column; align-items: flex-start; }
+  .feature__art { width: 100%; max-width: 260px; }
+  .testimonial { padding: 24px; }
+
+  .why__grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .express__art { height: 180px; }
+
+  /* Footer mobile ringkas: brand + satu baris kontak (sesuai Figma) */
+  .site-footer { padding-block: 40px 28px; }
+  .site-footer__top { grid-template-columns: 1fr; }
+  .site-footer__top > :not(.site-footer__brand) { display: none; }
+  .site-footer__quick { display: block; margin-top: 12px; }
+  .site-footer__quick a { color: var(--orange); font-size: .75rem; }
+}
+
+/* Tombol tap minimal 44px sudah diatur di .btn; pastikan link menu tidak terlalu kecil */
+@media (pointer: coarse) { .nav a, .site-footer li a { padding-block: 6px; display: inline-block; } }
+
+/* =====================================================================
+   HALAMAN DALAM (Destinasi, Detail, Layanan, About)
+   ===================================================================== */
+@media (max-width: 1199px) {
+  .search-form { grid-template-columns: repeat(2, 1fr); }
+  .search-form .btn { grid-column: 1 / -1; }
+  .pill-strip { grid-template-columns: repeat(3, 1fr); }
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1023px) {
+  .page-hero__grid, .about-hero, .newsletter, .contact { grid-template-columns: 1fr; gap: 28px; }
+  .page-hero__art { height: 220px; }
+  .promo { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: 1fr; }
+  .booking { position: static; }
+  .info-grid { grid-template-columns: 1fr; padding-block: 32px; }
+  .svc-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .section { padding-block: 32px; }
+  .page-hero__grid { padding-block: 32px; }
+  .page-hero p { font-size: 1rem; }
+  .search-card { padding: 8px 16px 16px; }
+  .search-form { grid-template-columns: 1fr; }
+  .search-tabs { gap: 4px 18px; }
+  .toolbar { width: 100%; }
+  .toolbar .field { flex: 1 1 140px; min-width: 0; }
+  .promo__cards { grid-template-columns: 1fr; }
+  .promo__lead { padding: 24px; }
+  .pill-strip { grid-template-columns: 1fr; }
+  .newsletter { padding: 24px; }
+  .newsletter__row { flex-direction: column; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .pos-list { grid-template-columns: 1fr; }
+  .booking { padding: 20px; }
+  .booking .date-pair { grid-template-columns: 1fr; }
+  .svc-grid, .svc-grid--3 { grid-template-columns: 1fr; }
+  .about-hero { padding-block: 32px; }
+}
